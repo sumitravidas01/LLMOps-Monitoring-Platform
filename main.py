@@ -9,7 +9,6 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 
-# ENVIRONMENT
 load_dotenv()
 
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
@@ -19,7 +18,6 @@ MODEL = os.getenv("OPENAI_MODEL")
 app = FastAPI(title="LLMOps Monitoring Platform")
 
 
-# DATABASE
 def get_db():
 
     return sqlite3.connect("monitoring.db")
@@ -50,13 +48,11 @@ def create_database():
 create_database()
 
 
-# REQUEST MODEL
 class LLMRequest(BaseModel):
 
     prompt: str
 
 
-# LOG MONITORING DATA
 def save_log(data):
 
     conn = get_db()
@@ -73,7 +69,6 @@ def save_log(data):
     conn.close()
 
 
-# LLM API
 @app.post("/generate")
 def generate(request: LLMRequest):
 
@@ -132,7 +127,6 @@ def generate(request: LLMRequest):
         )
 
 
-# MONITORING METRICS
 @app.get("/metrics")
 def metrics():
 
@@ -164,7 +158,6 @@ def metrics():
     }
 
 
-# REQUEST LOGS
 @app.get("/logs")
 def logs():
 
@@ -184,7 +177,6 @@ def logs():
     return {"logs": data}
 
 
-# DASHBOARD
 @app.get("/dashboard", response_class=HTMLResponse)
 def dashboard():
 
@@ -301,8 +293,6 @@ def dashboard():
     </html>
     """
 
-
-# HOME
 @app.get("/")
 def home():
 
